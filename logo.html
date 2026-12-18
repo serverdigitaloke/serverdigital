@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo Server Digital</title>
+<link rel="icon" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#06b6d4;--c2:#8b5cf6;--c3:#ec4899}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:#070b17;color:#e8ecf8;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden;text-align:center;padding:20px}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--c2),transparent 65%);opacity:.35;filter:blur(40px);left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);transition:left .3s,top .3s;pointer-events:none}
+.stage{perspective:800px;position:relative;z-index:1}
+#logo{width:min(300px,70vw);height:auto;cursor:pointer;transition:transform .12s ease-out;filter:drop-shadow(0 0 30px var(--c2))}
+.alogo .r1{transform-origin:32px 32px;animation:alspin 16s linear infinite}
+.alogo .r2{transform-origin:32px 32px;animation:alspin 7s linear infinite reverse}
+.alogo .hex{transform-origin:32px 32px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.alogo .bolt{transform-origin:32px 32px;animation:albolt 3s ease-in-out infinite}
+.alogo:hover .hex{transform:rotate(60deg) scale(1.07)}
+.alogo:hover .bolt{animation:alflash .45s ease 2}
+@keyframes alspin{to{transform:rotate(360deg)}}
+@keyframes albolt{50%{opacity:.8;transform:scale(.93)}}
+@keyframes alflash{50%{filter:drop-shadow(0 0 5px #fff);transform:scale(1.18)}}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c1));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;position:relative;z-index:1}
+@keyframes sh{to{background-position:300% 0}}
+p{color:#8b93ad;position:relative;z-index:1}
+.themes{display:flex;gap:12px;position:relative;z-index:1}
+.themes button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;transition:.2s}
+.themes button:hover{transform:scale(1.2)}
+.links a{color:#e8ecf8;text-decoration:none;border:1px solid rgba(255,255,255,.2);padding:10px 20px;border-radius:12px;margin:0 6px;font-weight:600;transition:.2s;display:inline-block}
+.links a:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.links{position:relative;z-index:1}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<div class="stage">
+<svg id="logo" class="alogo" viewBox="0 0 64 64">
+<defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" id="s1" stop-color="#06b6d4"/><stop offset=".55" id="s2" stop-color="#8b5cf6"/><stop offset="1" id="s3" stop-color="#ec4899"/></linearGradient></defs>
+<circle class="r1" cx="32" cy="32" r="30" fill="none" stroke="url(#alg)" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>
+<g class="r2"><circle cx="32" cy="2" r="2.2" fill="#ec4899"/><circle cx="32" cy="62" r="1.6" fill="#06b6d4"/></g>
+<path class="hex" d="M32 6L54 19V45L32 58L10 45V19Z" fill="url(#alg)"/>
+<path class="bolt" d="M35 15L21 35h10l-3 14 15-21H33z" fill="#fff"/>
+</svg>
+</div>
+<h1>Server Digital</h1>
+<p>Gerakkan mouse · klik logo · ganti warna</p>
+<div class="themes" id="themes"></div>
+<div class="links"><a href="logo.svg" download>⬇ Unduh logo.svg</a><a href="/">← Beranda</a></div>
+
+<script>
+const logo=document.getElementById('logo'),root=document.documentElement;
+addEventListener('mousemove',e=>{
+  const r=logo.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height/2))/innerHeight;
+  logo.style.transform=`rotateY(${dx*40}deg) rotateX(${-dy*40}deg)`;
+  root.style.setProperty('--x',e.clientX+'px');root.style.setProperty('--y',e.clientY+'px');
+});
+const themes=[['#06b6d4','#8b5cf6','#ec4899'],['#22c55e','#06b6d4','#3b82f6'],['#f59e0b','#ef4444','#ec4899'],['#a3e635','#10b981','#14b8a6'],['#e879f9','#8b5cf6','#38bdf8']];
+const box=document.getElementById('themes');
+function setTheme(t){['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).setAttribute('stop-color',t[i]));root.style.setProperty('--c1',t[0]);root.style.setProperty('--c2',t[1]);root.style.setProperty('--c3',t[2])}
+themes.forEach(t=>{const b=document.createElement('button');b.style.background=`linear-gradient(135deg,${t[0]},${t[1]},${t[2]})`;b.onclick=()=>setTheme(t);box.appendChild(b)});
+logo.addEventListener('click',e=>{
+  for(let i=0;i<28;i++){
+    const s=document.createElement('div'),a=Math.random()*6.28,d=60+Math.random()*140;
+    s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    s.style.background=themes[0].length?getComputedStyle(root).getPropertyValue('--c'+(1+i%3)):'#fff';
+    document.body.appendChild(s);
+    s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove();
+  }
+  logo.animate([{scale:1},{scale:1.15},{scale:1}],{duration:400});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/otp /otp.html 200
+/otp/ /otp.html 200
+/otp/* /otp.html 200
+/logo /logo.html 200
+/logo/ /logo.html 200
